@@ -1,0 +1,11 @@
+import math,struct,wave,os
+RATE=44100
+def tone(path,notes,dur=.25,vol=.22):
+ n=int(RATE*dur); data=[]
+ for i in range(n):
+  t=i/RATE; s=sum(a*math.sin(2*math.pi*f*t) for f,a in notes); e=min(1,i/500)*min(1,(n-i)/1800); data.append(struct.pack('<h',int(max(-1,min(1,s*vol*e))*32767)))
+ with wave.open(path,'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(RATE);w.writeframes(b''.join(data))
+os.makedirs('audio',exist_ok=True)
+tone('audio/boost.wav',[(220,1),(440,.5)],.28,.28)
+tone('audio/spray.wav',[(900,1),(1200,.4)],.12,.18)
+tone('audio/win.wav',[(523,.8),(659,.7),(784,.7)],.5,.2)
