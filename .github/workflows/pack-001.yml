@@ -5,6 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m py_compile packs/001-ghost-lap-graffiti/make_sound.py
-      - run: test -f packs/001-ghost-lap-graffiti/index.html
-      - run: test -f packs/001-ghost-lap-graffiti/README.md
+      - run: python3 -m pip install pillow
+      - run: python3 -m py_compile packs/001-ghost-lap-graffiti/make_sound.py packs/001-ghost-lap-graffiti/make_assets.py
+      - run: python3 packs/001-ghost-lap-graffiti/make_sound.py
+      - run: python3 packs/001-ghost-lap-graffiti/make_assets.py
+      - run: test -s packs/001-ghost-lap-graffiti/audio/boost.wav
+      - run: test -s packs/001-ghost-lap-graffiti/assets/rook.png
+      - run: test -s packs/001-ghost-lap-graffiti/index.html
