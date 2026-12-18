@@ -5,8 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: 20}
-      - run: node --check packs/001-ghost-lap-graffiti/game.js || true
       - run: python3 -m py_compile packs/001-ghost-lap-graffiti/make_sound.py
       - run: test -f packs/001-ghost-lap-graffiti/index.html
+      - run: test -f packs/001-ghost-lap-graffiti/README.md
