@@ -12,3 +12,9 @@ jobs:
       - run: test -s packs/001-ghost-lap-graffiti/audio/boost.wav
       - run: test -s packs/001-ghost-lap-graffiti/assets/rook.png
       - run: test -s packs/001-ghost-lap-graffiti/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pack-001-generated-assets
+          path: |
+            packs/001-ghost-lap-graffiti/assets
+            packs/001-ghost-lap-graffiti/audio
